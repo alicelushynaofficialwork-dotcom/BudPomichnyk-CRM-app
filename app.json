@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "БудПомічник CRM",
+    "slug": "budpomichnyk-crm",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./docs/budpomichnyk_icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./docs/budpomichnyk_logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0D0D10"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./docs/budpomichnyk_icon.png",
+        "backgroundColor": "#0D0D10"
+      }
+    }
+  }
+}

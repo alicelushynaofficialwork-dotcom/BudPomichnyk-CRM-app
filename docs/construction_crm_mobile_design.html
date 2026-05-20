@@ -1,0 +1,526 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{max-width:375px;margin:8px auto;background:#0D0D10;border-radius:28px;border:1.5px solid #252528;height:720px;display:flex;flex-direction:column;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;color:#F4F4F5;position:relative}
+.screen{display:none;flex:1;overflow-y:auto;height:100%}
+.screen.active{display:block}
+.card{background:#161618;border-radius:14px;border:.5px solid #252528;padding:14px;margin:0 16px 10px}
+.badge{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:500;display:inline-block;white-space:nowrap}
+.b-new{background:#1E3A5F;color:#60A5FA}.b-call{background:#3D2B0A;color:#FBBF24}.b-measure{background:#3D2B0A;color:#F59E0B}.b-est{background:#2D1B69;color:#A78BFA}.b-work{background:#0D3320;color:#4ADE80}.b-done{background:#0D2B2B;color:#2DD4BF}.b-no{background:#3D1515;color:#F87171}
+.btn{padding:12px 18px;border-radius:12px;border:none;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-a{background:#F59E0B;color:#0D0D10}
+.btn-b{background:#1E1E22;color:#A1A1AA;border:.5px solid #252528}
+.btn-full{width:100%}
+.stat-card{background:#161618;border-radius:14px;border:.5px solid #252528;padding:12px;text-align:center}
+.stat-num{font-size:20px;font-weight:700;color:#F59E0B}
+.stat-lbl{font-size:10px;color:#52525B;margin-top:2px;line-height:1.3}
+.sec{font-size:10px;font-weight:600;color:#3F3F46;text-transform:uppercase;letter-spacing:.8px;padding:12px 16px 8px}
+.nav-btn{flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:#3F3F46;font-size:9px;font-weight:500}
+.nav-btn.on{color:#F59E0B}
+.nav-btn i{font-size:22px}
+.li{padding:14px 16px;border-bottom:.5px solid #1A1A1E;display:flex;align-items:center;gap:12px;cursor:pointer}
+.li:last-child{border-bottom:none}
+.pt{background:#252528;border-radius:4px;height:4px;overflow:hidden;margin-top:8px}
+.pf{height:4px;border-radius:4px;background:#F59E0B}
+.av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.av-a{background:#3D2B0A;color:#F59E0B}.av-b{background:#1E3A5F;color:#60A5FA}.av-g{background:#0D3320;color:#4ADE80}.av-p{background:#2D1B69;color:#A78BFA}
+.inp{width:100%;background:#1E1E22;border:.5px solid #252528;border-radius:10px;padding:11px 12px;color:#F4F4F5;font-size:14px;margin-bottom:10px;outline:none;font-family:inherit}
+.inp::placeholder{color:#52525B}
+select.inp{-webkit-appearance:none;appearance:none}
+.ovl{display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.72);z-index:100;align-items:flex-end}
+.ovl.show{display:flex}
+.sheet{background:#161618;border-radius:20px 20px 0 0;border-top:.5px solid #252528;width:100%;padding:20px 16px 24px;max-height:86%;overflow-y:auto}
+.hdl{width:36px;height:4px;background:#3F3F46;border-radius:2px;margin:0 auto 16px}
+.ri{display:flex;gap:12px;padding:12px 16px;border-bottom:.5px solid #1A1A1E;align-items:flex-start}
+.ri:last-child{border-bottom:none}
+.rd{width:10px;height:10px;border-radius:50%;margin-top:3px;flex-shrink:0}
+.back-btn{background:#1E1E22;border:.5px solid #252528;border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.pill{background:#1E1E22;color:#A1A1AA;font-size:12px;padding:5px 12px;border-radius:20px;white-space:nowrap;cursor:pointer;border:.5px solid #252528;font-weight:400}
+.pill.on{background:#F59E0B;color:#0D0D10;border-color:#F59E0B;font-weight:500}
+</style>
+
+<h2 class="sr-only">Будівельна CRM — інтерактивний прототип мобільного додатку</h2>
+
+<div class="app" id="app">
+
+  <div style="padding:12px 20px 6px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0">
+    <span style="color:#3F3F46;font-size:12px;font-weight:500">9:41</span>
+    <div style="display:flex;gap:5px;align-items:center;color:#3F3F46">
+      <i class="ti ti-wifi" style="font-size:13px" aria-hidden="true"></i>
+      <i class="ti ti-battery-2" style="font-size:13px" aria-hidden="true"></i>
+    </div>
+  </div>
+
+  <div style="flex:1;overflow:hidden;position:relative">
+
+    <div class="screen active" id="s-home">
+      <div style="padding:8px 16px 14px">
+        <p style="color:#52525B;font-size:12px">Четвер, 22 травня 2025</p>
+        <h1 style="font-size:22px;font-weight:700;margin-top:2px">Добрий день 👷</h1>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 4px">
+        <div class="stat-card"><div class="stat-num">4</div><div class="stat-lbl">об'єктів в роботі</div></div>
+        <div class="stat-card"><div class="stat-num">2</div><div class="stat-lbl">чекають дзвінка</div></div>
+        <div class="stat-card"><div class="stat-num" style="font-size:15px">₴48К</div><div class="stat-lbl">залишок отримати</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px 4px">
+        <button class="btn btn-a" onclick="openOvl('ovl-client')"><i class="ti ti-user-plus" style="font-size:16px" aria-hidden="true"></i> Клієнт</button>
+        <button class="btn btn-b" onclick="openOvl('ovl-obj')"><i class="ti ti-building-plus" style="font-size:16px" aria-hidden="true"></i> Об'єкт</button>
+      </div>
+
+      <div class="sec">Активні об'єкти</div>
+
+      <div class="card" style="cursor:pointer" onclick="goDetail('object')">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+          <div><p style="font-weight:600;font-size:15px">Ремонт ванної, Позняки</p><p style="color:#52525B;font-size:12px;margin-top:2px">Іванченко Сергій</p></div>
+          <span class="badge b-work">В роботі</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#52525B;margin-bottom:6px">
+          <span><i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> до 30 трав</span>
+          <span style="color:#4ADE80;font-weight:500">₴12 000 / ₴35 000</span>
+        </div>
+        <div class="pt"><div class="pf" style="width:34%;background:#4ADE80"></div></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+          <div><p style="font-weight:600;font-size:15px">Заміна вікон, Осокорки</p><p style="color:#52525B;font-size:12px;margin-top:2px">Мельник Оксана</p></div>
+          <span class="badge b-measure">Замір</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#52525B;margin-bottom:6px">
+          <span><i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> замір 23 трав</span>
+          <span style="color:#F59E0B;font-weight:500">Очікує смети</span>
+        </div>
+        <div class="pt"><div class="pf" style="width:5%"></div></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+          <div><p style="font-weight:600;font-size:15px">Електрика, Троєщина</p><p style="color:#52525B;font-size:12px;margin-top:2px">Коваль Дмитро</p></div>
+          <span class="badge b-est">Смета</span>
+        </div>
+        <div style="font-size:12px;color:#52525B"><i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> початок 1 червня</div>
+      </div>
+
+      <div class="sec">Нагадування сьогодні</div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="ri">
+          <div class="rd" style="background:#F59E0B"></div>
+          <div style="flex:1"><p style="font-size:14px;font-weight:500">Зателефонувати Мельник</p><p style="font-size:12px;color:#52525B;margin-top:2px">10:00 · Замір вікон</p></div>
+          <i class="ti ti-chevron-right" style="color:#3F3F46;font-size:16px" aria-hidden="true"></i>
+        </div>
+        <div class="ri">
+          <div class="rd" style="background:#4ADE80"></div>
+          <div style="flex:1"><p style="font-size:14px;font-weight:500">Прийняти оплату</p><p style="font-size:12px;color:#52525B;margin-top:2px">14:00 · Іванченко · Ванна Позняки</p></div>
+          <i class="ti ti-chevron-right" style="color:#3F3F46;font-size:16px" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div style="height:16px"></div>
+    </div>
+
+    <div class="screen" id="s-clients">
+      <div style="padding:12px 16px 8px;display:flex;justify-content:space-between;align-items:flex-end">
+        <div><h1 style="font-size:20px;font-weight:700">Клієнти</h1><p style="color:#52525B;font-size:12px;margin-top:2px">7 клієнтів</p></div>
+        <button class="btn btn-a" style="padding:9px 14px;font-size:13px" onclick="openOvl('ovl-client')"><i class="ti ti-plus" style="font-size:14px" aria-hidden="true"></i> Додати</button>
+      </div>
+      <div style="padding:0 16px 8px;position:relative">
+        <i class="ti ti-search" style="position:absolute;left:28px;top:50%;transform:translateY(-50%);color:#52525B;font-size:16px" aria-hidden="true"></i>
+        <input type="text" placeholder="Пошук клієнта..." style="width:100%;background:#1E1E22;border:.5px solid #252528;border-radius:12px;padding:10px 12px 10px 38px;color:#F4F4F5;font-size:14px;outline:none;font-family:inherit" />
+      </div>
+      <div style="display:flex;gap:7px;padding:0 16px 12px;overflow-x:auto">
+        <span class="pill on">Всі</span>
+        <span class="pill">Новий</span>
+        <span class="pill">В роботі</span>
+        <span class="pill">Завершено</span>
+      </div>
+      <div style="background:#161618;border-radius:14px;border:.5px solid #252528;margin:0 16px;overflow:hidden">
+        <div class="li" onclick="goDetail('client')">
+          <div class="av av-a">ІС</div>
+          <div style="flex:1"><p style="font-weight:500;font-size:15px">Іванченко Сергій</p><p style="color:#52525B;font-size:12px;margin-top:1px">+38 067 123 45 67</p></div>
+          <span class="badge b-work">В роботі</span>
+        </div>
+        <div class="li">
+          <div class="av av-b">МО</div>
+          <div style="flex:1"><p style="font-weight:500;font-size:15px">Мельник Оксана</p><p style="color:#52525B;font-size:12px;margin-top:1px">+38 050 987 65 43</p></div>
+          <span class="badge b-measure">Замір</span>
+        </div>
+        <div class="li">
+          <div class="av av-p">КД</div>
+          <div style="flex:1"><p style="font-weight:500;font-size:15px">Коваль Дмитро</p><p style="color:#52525B;font-size:12px;margin-top:1px">+38 063 456 78 90</p></div>
+          <span class="badge b-est">Смета</span>
+        </div>
+        <div class="li">
+          <div class="av av-g">ПН</div>
+          <div style="flex:1"><p style="font-weight:500;font-size:15px">Петренко Надія</p><p style="color:#52525B;font-size:12px;margin-top:1px">+38 067 321 09 87</p></div>
+          <span class="badge b-new">Новий</span>
+        </div>
+        <div class="li">
+          <div class="av av-a">ГВ</div>
+          <div style="flex:1"><p style="font-weight:500;font-size:15px">Гриценко Василь</p><p style="color:#52525B;font-size:12px;margin-top:1px">+38 050 111 22 33</p></div>
+          <span class="badge b-done">Завершено</span>
+        </div>
+        <div class="li">
+          <div class="av av-b">СА</div>
+          <div style="flex:1"><p style="font-weight:500;font-size:15px">Сидоренко Андрій</p><p style="color:#52525B;font-size:12px;margin-top:1px">+38 093 222 33 44</p></div>
+          <span class="badge b-call">Дзвінок</span>
+        </div>
+      </div>
+      <div style="height:16px"></div>
+    </div>
+
+    <div class="screen" id="s-objects">
+      <div style="padding:12px 16px 8px;display:flex;justify-content:space-between;align-items:flex-end">
+        <div><h1 style="font-size:20px;font-weight:700">Об'єкти</h1><p style="color:#52525B;font-size:12px;margin-top:2px">4 активних</p></div>
+        <button class="btn btn-a" style="padding:9px 14px;font-size:13px" onclick="openOvl('ovl-obj')"><i class="ti ti-plus" style="font-size:14px" aria-hidden="true"></i> Додати</button>
+      </div>
+      <div style="display:flex;gap:7px;padding:0 16px 12px;overflow-x:auto">
+        <span class="pill on">Всі</span>
+        <span class="pill">В роботі</span>
+        <span class="pill">Замір</span>
+        <span class="pill">Завершено</span>
+      </div>
+
+      <div class="card" style="cursor:pointer" onclick="goDetail('object')">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+          <div style="flex:1;margin-right:8px"><p style="font-weight:600;font-size:15px;line-height:1.3">Ремонт ванної кімнати</p><p style="color:#52525B;font-size:12px;margin-top:3px"><i class="ti ti-map-pin" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> Позняки, вул. Ревуцького 5</p></div>
+          <span class="badge b-work">В роботі</span>
+        </div>
+        <div style="display:flex;gap:10px;font-size:12px;color:#52525B;margin-bottom:8px">
+          <span><i class="ti ti-user" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> Іванченко Сергій</span>
+          <span><i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> до 30 трав</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+          <span style="color:#52525B">₴12 000 / ₴35 000</span>
+          <span style="color:#4ADE80;font-weight:500">34%</span>
+        </div>
+        <div class="pt"><div class="pf" style="width:34%;background:#4ADE80"></div></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+          <div style="flex:1;margin-right:8px"><p style="font-weight:600;font-size:15px">Заміна вікон 3 кімнати</p><p style="color:#52525B;font-size:12px;margin-top:3px"><i class="ti ti-map-pin" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> Осокорки, вул. Здолбунівська 11</p></div>
+          <span class="badge b-measure">Замір</span>
+        </div>
+        <div style="display:flex;gap:10px;font-size:12px;color:#52525B">
+          <span><i class="ti ti-user" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> Мельник Оксана</span>
+          <span><i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> 23 трав</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+          <div style="flex:1;margin-right:8px"><p style="font-weight:600;font-size:15px">Електрика квартири</p><p style="color:#52525B;font-size:12px;margin-top:3px"><i class="ti ti-map-pin" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> Троєщина, пр. Ватутіна 22</p></div>
+          <span class="badge b-est">Смета</span>
+        </div>
+        <div style="font-size:12px;color:#52525B"><i class="ti ti-user" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> Коваль Дмитро · початок 1 черв</div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+          <div style="flex:1;margin-right:8px"><p style="font-weight:600;font-size:15px">Кухня під ключ</p><p style="color:#52525B;font-size:12px;margin-top:3px"><i class="ti ti-map-pin" style="font-size:12px;vertical-align:-1px" aria-hidden="true"></i> Деміївка, вул. Саксаганського 4</p></div>
+          <span class="badge b-done">Завершено</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+          <span style="color:#52525B">₴45 000 / ₴45 000</span>
+          <span style="color:#2DD4BF;font-weight:500">100% ✓</span>
+        </div>
+        <div class="pt"><div class="pf" style="width:100%;background:#2DD4BF"></div></div>
+      </div>
+
+      <div style="height:8px"></div>
+    </div>
+
+    <div class="screen" id="s-remind">
+      <div style="padding:12px 16px 8px;display:flex;justify-content:space-between;align-items:flex-end">
+        <div><h1 style="font-size:20px;font-weight:700">Нагадування</h1><p style="color:#52525B;font-size:12px;margin-top:2px">3 активних сьогодні</p></div>
+        <button class="btn btn-a" style="padding:9px 14px;font-size:13px" onclick="openOvl('ovl-remind')"><i class="ti ti-plus" style="font-size:14px" aria-hidden="true"></i> Нове</button>
+      </div>
+
+      <div class="sec">Сьогодні · 22 травня</div>
+      <div style="background:#161618;border-radius:14px;border:.5px solid #252528;margin:0 16px 8px;overflow:hidden">
+        <div class="ri">
+          <div class="rd" style="background:#F59E0B"></div>
+          <div style="flex:1"><p style="font-size:14px;font-weight:500">Зателефонувати Мельник Оксана</p><p style="font-size:12px;color:#52525B;margin-top:2px">10:00 · Замір вікон, Осокорки</p></div>
+          <button style="background:none;border:none;cursor:pointer;padding:2px" aria-label="Позначити виконаним"><i class="ti ti-circle-check" style="color:#3F3F46;font-size:22px" aria-hidden="true"></i></button>
+        </div>
+        <div class="ri">
+          <div class="rd" style="background:#4ADE80"></div>
+          <div style="flex:1"><p style="font-size:14px;font-weight:500">Прийняти оплату ₴23 000</p><p style="font-size:12px;color:#52525B;margin-top:2px">14:00 · Іванченко · Ванна Позняки</p></div>
+          <button style="background:none;border:none;cursor:pointer;padding:2px" aria-label="Позначити виконаним"><i class="ti ti-circle-check" style="color:#3F3F46;font-size:22px" aria-hidden="true"></i></button>
+        </div>
+        <div class="ri">
+          <div class="rd" style="background:#A78BFA"></div>
+          <div style="flex:1"><p style="font-size:14px;font-weight:500">Відправити смету Коваль</p><p style="font-size:12px;color:#52525B;margin-top:2px">16:00 · Електрика, Троєщина</p></div>
+          <button style="background:none;border:none;cursor:pointer;padding:2px" aria-label="Позначити виконаним"><i class="ti ti-circle-check" style="color:#3F3F46;font-size:22px" aria-hidden="true"></i></button>
+        </div>
+      </div>
+
+      <div class="sec">Завтра · 23 травня</div>
+      <div style="background:#161618;border-radius:14px;border:.5px solid #252528;margin:0 16px 8px;overflow:hidden">
+        <div class="ri">
+          <div class="rd" style="background:#60A5FA"></div>
+          <div style="flex:1"><p style="font-size:14px;font-weight:500">Виїхати на замір</p><p style="font-size:12px;color:#52525B;margin-top:2px">9:00 · Мельник · Осокорки</p></div>
+          <button style="background:none;border:none;cursor:pointer;padding:2px" aria-label="Позначити виконаним"><i class="ti ti-circle-check" style="color:#3F3F46;font-size:22px" aria-hidden="true"></i></button>
+        </div>
+      </div>
+
+      <div class="sec">Виконано</div>
+      <div style="background:#161618;border-radius:14px;border:.5px solid #252528;margin:0 16px;overflow:hidden;opacity:.45">
+        <div class="ri">
+          <i class="ti ti-circle-check-filled" style="color:#4ADE80;font-size:20px;flex-shrink:0" aria-hidden="true"></i>
+          <div><p style="font-size:14px;font-weight:500;text-decoration:line-through">Купити матеріали · плитка Атем</p><p style="font-size:12px;color:#52525B;margin-top:2px">Вчора · Ванна Позняки</p></div>
+        </div>
+      </div>
+      <div style="height:16px"></div>
+    </div>
+
+    <div class="screen" id="s-money">
+      <div style="padding:12px 16px 8px"><h1 style="font-size:20px;font-weight:700">Гроші</h1><p style="color:#52525B;font-size:12px;margin-top:2px">Травень 2025</p></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 8px">
+        <div style="background:#0D3320;border-radius:14px;border:.5px solid #145229;padding:14px">
+          <p style="font-size:10px;color:#4ADE80;text-transform:uppercase;letter-spacing:.5px">Замовлень</p>
+          <p style="font-size:22px;font-weight:700;margin-top:4px">₴102 000</p>
+          <p style="font-size:10px;color:#52B06A;margin-top:2px">4 об'єкти</p>
+        </div>
+        <div style="background:#3D2B0A;border-radius:14px;border:.5px solid #5A4010;padding:14px">
+          <p style="font-size:10px;color:#F59E0B;text-transform:uppercase;letter-spacing:.5px">Отримано</p>
+          <p style="font-size:22px;font-weight:700;margin-top:4px">₴54 000</p>
+          <p style="font-size:10px;color:#B87A20;margin-top:2px">53% від суми</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 12px">
+        <div style="background:#1E1E22;border-radius:14px;border:.5px solid #252528;padding:14px">
+          <p style="font-size:10px;color:#52525B;text-transform:uppercase;letter-spacing:.5px">Залишок</p>
+          <p style="font-size:22px;font-weight:700;margin-top:4px">₴48 000</p>
+          <p style="font-size:10px;color:#52525B;margin-top:2px">до отримання</p>
+        </div>
+        <div style="background:#1E1E22;border-radius:14px;border:.5px solid #252528;padding:14px">
+          <p style="font-size:10px;color:#52525B;text-transform:uppercase;letter-spacing:.5px">Витрати</p>
+          <p style="font-size:22px;font-weight:700;color:#F87171;margin-top:4px">₴18 500</p>
+          <p style="font-size:10px;color:#52525B;margin-top:2px">матеріали</p>
+        </div>
+      </div>
+
+      <div class="sec">Об'єкти · Оплата</div>
+      <div style="background:#161618;border-radius:14px;border:.5px solid #252528;margin:0 16px;overflow:hidden">
+        <div style="padding:12px 14px;border-bottom:.5px solid #1A1A1E">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <p style="font-size:14px;font-weight:500">Ремонт ванної, Позняки</p>
+            <span style="font-size:11px;background:#3D2B0A;color:#F59E0B;padding:3px 8px;border-radius:10px">Частково</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:#52525B;margin-bottom:6px">
+            <span>Передоплата: ₴12 000</span>
+            <span>Залишок: <span style="color:#F59E0B;font-weight:500">₴23 000</span></span>
+          </div>
+          <div class="pt"><div class="pf" style="width:34%"></div></div>
+        </div>
+        <div style="padding:12px 14px;border-bottom:.5px solid #1A1A1E">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <p style="font-size:14px;font-weight:500">Заміна вікон, Осокорки</p>
+            <span style="font-size:11px;background:#3D1515;color:#F87171;padding:3px 8px;border-radius:10px">Не оплачено</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:#52525B">
+            <span>Передоплата: ₴0</span>
+            <span>Очікується: <span style="color:#F87171;font-weight:500">₴22 000</span></span>
+          </div>
+        </div>
+        <div style="padding:12px 14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <p style="font-size:14px;font-weight:500">Кухня під ключ, Деміївка</p>
+            <span style="font-size:11px;background:#0D3320;color:#4ADE80;padding:3px 8px;border-radius:10px">Оплачено</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:#52525B;margin-bottom:6px">
+            <span>Сума: ₴45 000</span>
+            <span style="color:#4ADE80;font-weight:500">Повна оплата ✓</span>
+          </div>
+          <div class="pt"><div class="pf" style="width:100%;background:#4ADE80"></div></div>
+        </div>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+
+    <div class="screen" id="s-client-detail">
+      <div style="padding:12px 16px;display:flex;align-items:center;gap:10px">
+        <button class="back-btn" onclick="goBack()" aria-label="Назад"><i class="ti ti-arrow-left" style="color:#F4F4F5;font-size:18px" aria-hidden="true"></i></button>
+        <h1 style="font-size:18px;font-weight:700">Картка клієнта</h1>
+        <button style="margin-left:auto;background:#1E1E22;border:.5px solid #252528;border-radius:10px;padding:6px 10px;cursor:pointer;display:flex;align-items:center;gap:5px;color:#A1A1AA;font-size:12px" aria-label="Редагувати"><i class="ti ti-edit" style="font-size:15px" aria-hidden="true"></i></button>
+      </div>
+      <div style="text-align:center;padding:4px 16px 14px">
+        <div style="width:68px;height:68px;border-radius:50%;background:#3D2B0A;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:22px;font-weight:700;color:#F59E0B">ІС</div>
+        <p style="font-size:20px;font-weight:700">Іванченко Сергій</p>
+        <span class="badge b-work" style="margin-top:6px">В роботі</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 14px">
+        <button class="btn" style="background:#0D3320;color:#4ADE80;border:.5px solid #145229"><i class="ti ti-phone" style="font-size:18px" aria-hidden="true"></i> Дзвінок</button>
+        <button class="btn" style="background:#1E3A5F;color:#60A5FA;border:.5px solid #2A5080"><i class="ti ti-brand-telegram" style="font-size:18px" aria-hidden="true"></i> Telegram</button>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:12px 14px;border-bottom:.5px solid #1A1A1E;display:flex;justify-content:space-between"><span style="color:#52525B;font-size:13px">Телефон</span><span style="font-size:13px;font-weight:500">+38 067 123 45 67</span></div>
+        <div style="padding:12px 14px;border-bottom:.5px solid #1A1A1E;display:flex;justify-content:space-between"><span style="color:#52525B;font-size:13px">Адреса</span><span style="font-size:13px;font-weight:500">Позняки, вул. Ревуцького 5</span></div>
+        <div style="padding:12px 14px;border-bottom:.5px solid #1A1A1E;display:flex;justify-content:space-between"><span style="color:#52525B;font-size:13px">Джерело</span><span style="font-size:13px;font-weight:500">Рекомендація</span></div>
+        <div style="padding:12px 14px;display:flex;justify-content:space-between;gap:12px"><span style="color:#52525B;font-size:13px;flex-shrink:0">Коментар</span><span style="font-size:13px;font-weight:500;text-align:right">Хоче плитку Атем, без економії</span></div>
+      </div>
+      <div class="sec">Об'єкти клієнта</div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><p style="font-weight:600;font-size:14px">Ремонт ванної · Позняки</p><p style="font-size:12px;color:#52525B;margin-top:4px">В роботі · до 30 трав</p></div>
+          <span class="badge b-work">В роботі</span>
+        </div>
+        <div class="pt" style="margin-top:10px"><div class="pf" style="width:34%;background:#4ADE80"></div></div>
+      </div>
+      <div style="height:16px"></div>
+    </div>
+
+    <div class="screen" id="s-object-detail">
+      <div style="padding:12px 16px;display:flex;align-items:center;gap:10px">
+        <button class="back-btn" onclick="goBack()" aria-label="Назад"><i class="ti ti-arrow-left" style="color:#F4F4F5;font-size:18px" aria-hidden="true"></i></button>
+        <h1 style="font-size:18px;font-weight:700">Об'єкт</h1>
+        <span class="badge b-work" style="margin-left:auto">В роботі</span>
+      </div>
+      <div style="padding:0 16px 12px">
+        <p style="font-size:20px;font-weight:700">Ремонт ванної кімнати</p>
+        <p style="color:#52525B;font-size:13px;margin-top:4px"><i class="ti ti-map-pin" style="font-size:13px" aria-hidden="true"></i> Позняки, вул. Ревуцького 5</p>
+      </div>
+      <div class="card" style="padding:12px 14px;display:flex;align-items:center;gap:12px">
+        <div class="av av-a" style="width:36px;height:36px;font-size:12px">ІС</div>
+        <div style="flex:1"><p style="font-size:14px;font-weight:500">Іванченко Сергій</p><p style="font-size:12px;color:#52525B">+38 067 123 45 67</p></div>
+        <button style="background:#0D3320;border:none;border-radius:8px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer" aria-label="Дзвінок"><i class="ti ti-phone" style="color:#4ADE80;font-size:16px" aria-hidden="true"></i></button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 16px 4px">
+        <div class="stat-card" style="text-align:left"><p style="font-size:10px;color:#52525B;margin-bottom:4px">Початок</p><p style="font-size:16px;font-weight:600">10 трав</p></div>
+        <div class="stat-card" style="text-align:left"><p style="font-size:10px;color:#52525B;margin-bottom:4px">Дедлайн</p><p style="font-size:16px;font-weight:600;color:#F59E0B">30 трав</p></div>
+      </div>
+
+      <div class="sec">Оплата</div>
+      <div style="background:#161618;border-radius:14px;border:.5px solid #252528;margin:0 16px;overflow:hidden">
+        <div style="padding:11px 14px;border-bottom:.5px solid #1A1A1E;display:flex;justify-content:space-between"><span style="color:#52525B;font-size:13px">Сума замовлення</span><span style="font-size:13px;font-weight:600">₴35 000</span></div>
+        <div style="padding:11px 14px;border-bottom:.5px solid #1A1A1E;display:flex;justify-content:space-between"><span style="color:#52525B;font-size:13px">Передоплата</span><span style="font-size:13px;font-weight:600;color:#4ADE80">₴12 000 ✓</span></div>
+        <div style="padding:11px 14px;border-bottom:.5px solid #1A1A1E;display:flex;justify-content:space-between"><span style="color:#52525B;font-size:13px">Залишок</span><span style="font-size:13px;font-weight:600;color:#F59E0B">₴23 000</span></div>
+        <div style="padding:11px 14px;border-bottom:.5px solid #1A1A1E;display:flex;justify-content:space-between"><span style="color:#52525B;font-size:13px">Витрати (матеріали)</span><span style="font-size:13px;font-weight:600;color:#F87171">₴8 500</span></div>
+        <div style="padding:11px 14px;display:flex;justify-content:space-between"><span style="color:#52525B;font-size:13px">Прибуток</span><span style="font-size:13px;font-weight:600;color:#4ADE80">₴26 500</span></div>
+      </div>
+
+      <div class="sec">Фото об'єкту</div>
+      <div style="display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto">
+        <span class="pill on" style="font-size:11px;padding:4px 10px">До</span>
+        <span class="pill" style="font-size:11px;padding:4px 10px">Процес</span>
+        <span class="pill" style="font-size:11px;padding:4px 10px">Після</span>
+        <span class="pill" style="font-size:11px;padding:4px 10px">Дефекти</span>
+        <span class="pill" style="font-size:11px;padding:4px 10px">Чеки</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 16px">
+        <div style="aspect-ratio:1;background:#1E1E22;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><i class="ti ti-photo" style="color:#52525B;font-size:24px" aria-hidden="true"></i><span style="font-size:10px;color:#52525B">фото 1</span></div>
+        <div style="aspect-ratio:1;background:#1E1E22;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><i class="ti ti-photo" style="color:#52525B;font-size:24px" aria-hidden="true"></i><span style="font-size:10px;color:#52525B">фото 2</span></div>
+        <div style="aspect-ratio:1;background:#252528;border-radius:8px;border:1px dashed #3F3F46;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer"><i class="ti ti-plus" style="color:#71717A;font-size:22px" aria-hidden="true"></i><span style="font-size:10px;color:#71717A">Додати</span></div>
+      </div>
+
+      <div class="sec">Нотатки</div>
+      <div class="card"><p style="font-size:13px;color:#A1A1AA;line-height:1.6">Клієнт хоче плитку Атем в сірих тонах. Змішувач — Hansgrohe. Ванна — акрил. Підлогу робимо з підігрівом.</p></div>
+      <div style="height:16px"></div>
+    </div>
+
+  </div>
+
+  <div style="display:flex;border-top:.5px solid #252528;background:#0D0D10;flex-shrink:0" id="bot-nav">
+    <button class="nav-btn on" id="n-home" onclick="go('home')"><i class="ti ti-home-2" aria-hidden="true"></i><span>Головна</span></button>
+    <button class="nav-btn" id="n-clients" onclick="go('clients')"><i class="ti ti-users" aria-hidden="true"></i><span>Клієнти</span></button>
+    <button class="nav-btn" id="n-objects" onclick="go('objects')"><i class="ti ti-building" aria-hidden="true"></i><span>Об'єкти</span></button>
+    <button class="nav-btn" id="n-remind" onclick="go('remind')"><i class="ti ti-bell" aria-hidden="true"></i><span>Завдання</span></button>
+    <button class="nav-btn" id="n-money" onclick="go('money')"><i class="ti ti-wallet" aria-hidden="true"></i><span>Гроші</span></button>
+  </div>
+
+  <div class="ovl" id="ovl-client">
+    <div class="sheet">
+      <div class="hdl"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h2 style="font-size:18px;font-weight:700">Новий клієнт</h2>
+        <button onclick="closeOvl('ovl-client')" style="background:#252528;border:none;border-radius:8px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer" aria-label="Закрити"><i class="ti ti-x" style="color:#A1A1AA;font-size:16px" aria-hidden="true"></i></button>
+      </div>
+      <input class="inp" type="text" placeholder="Ім'я клієнта *" />
+      <input class="inp" type="tel" placeholder="Телефон *" />
+      <input class="inp" type="text" placeholder="Адреса об'єкту" />
+      <select class="inp"><option value="" disabled selected>Джерело клієнта</option><option>Рекомендація</option><option>OLX</option><option>Instagram</option><option>Facebook</option><option>Сайт</option><option>Інше</option></select>
+      <select class="inp"><option>Статус: Новий</option><option>Чекає дзвінка</option><option>Замір</option><option>Смета</option><option>В роботі</option><option>Завершено</option><option>Відмова</option></select>
+      <textarea class="inp" placeholder="Коментар" rows="2" style="resize:none"></textarea>
+      <button class="btn btn-a btn-full" onclick="closeOvl('ovl-client')"><i class="ti ti-check" style="font-size:16px" aria-hidden="true"></i> Зберегти клієнта</button>
+    </div>
+  </div>
+
+  <div class="ovl" id="ovl-obj">
+    <div class="sheet">
+      <div class="hdl"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h2 style="font-size:18px;font-weight:700">Новий об'єкт</h2>
+        <button onclick="closeOvl('ovl-obj')" style="background:#252528;border:none;border-radius:8px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer" aria-label="Закрити"><i class="ti ti-x" style="color:#A1A1AA;font-size:16px" aria-hidden="true"></i></button>
+      </div>
+      <input class="inp" type="text" placeholder="Назва: Ремонт ванної Позняки *" />
+      <select class="inp"><option value="" disabled selected>Тип роботи</option><option>Ремонт квартири</option><option>Ванна кімната</option><option>Кухня</option><option>Вікна</option><option>Двері</option><option>Електрика</option><option>Сантехніка</option><option>Покрівля</option><option>Фасад</option><option>Інше</option></select>
+      <input class="inp" type="text" placeholder="Адреса об'єкту" />
+      <input class="inp" type="text" placeholder="Клієнт" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <input class="inp" type="date" placeholder="Початок" style="margin-bottom:10px" />
+        <input class="inp" type="date" placeholder="Дедлайн" style="margin-bottom:10px" />
+      </div>
+      <input class="inp" type="number" placeholder="Сума замовлення, ₴" />
+      <input class="inp" type="number" placeholder="Передоплата, ₴" />
+      <button class="btn btn-a btn-full" onclick="closeOvl('ovl-obj')"><i class="ti ti-check" style="font-size:16px" aria-hidden="true"></i> Зберегти об'єкт</button>
+    </div>
+  </div>
+
+  <div class="ovl" id="ovl-remind">
+    <div class="sheet">
+      <div class="hdl"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h2 style="font-size:18px;font-weight:700">Нове нагадування</h2>
+        <button onclick="closeOvl('ovl-remind')" style="background:#252528;border:none;border-radius:8px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer" aria-label="Закрити"><i class="ti ti-x" style="color:#A1A1AA;font-size:16px" aria-hidden="true"></i></button>
+      </div>
+      <select class="inp"><option value="" disabled selected>Тип нагадування</option><option>Зателефонувати клієнту</option><option>Виїхати на замір</option><option>Відправити смету</option><option>Купити матеріали</option><option>Прийняти оплату</option><option>Перевірити об'єкт</option><option>Гарантійний дзвінок</option><option>Інше</option></select>
+      <input class="inp" type="text" placeholder="Коментар (необов'язково)" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <input class="inp" type="date" style="margin-bottom:10px" />
+        <input class="inp" type="time" value="09:00" style="margin-bottom:10px" />
+      </div>
+      <input class="inp" type="text" placeholder="Клієнт (необов'язково)" />
+      <input class="inp" type="text" placeholder="Об'єкт (необов'язково)" />
+      <button class="btn btn-a btn-full" onclick="closeOvl('ovl-remind')"><i class="ti ti-check" style="font-size:16px" aria-hidden="true"></i> Зберегти</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let cur='home',prev='home';
+const main=['home','clients','objects','remind','money'];
+
+function go(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const t=document.getElementById('s-'+name);
+  if(t){t.classList.add('active');t.scrollTop=0;}
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+  const nb=document.getElementById('n-'+name);
+  if(nb)nb.classList.add('on');
+  document.getElementById('bot-nav').style.display='flex';
+  prev=cur;cur=name;
+}
+
+function goDetail(type){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const t=document.getElementById('s-'+type+'-detail');
+  if(t){t.classList.add('active');t.scrollTop=0;}
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('bot-nav').style.display='none';
+  prev=cur;cur=type+'-detail';
+}
+
+function goBack(){go(main.includes(prev)?prev:'home');}
+
+function openOvl(id){document.getElementById(id).classList.add('show');}
+function closeOvl(id){document.getElementById(id).classList.remove('show');}
+
+document.querySelectorAll('.ovl').forEach(o=>{
+  o.addEventListener('click',function(e){if(e.target===this)closeOvl(this.id);});
+});
+</script>
